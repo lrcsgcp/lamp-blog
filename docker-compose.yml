@@ -1,0 +1,50 @@
+networks:
+  lamp-blog-net:
+    driver: bridge
+
+services:
+  apache:
+    build: .
+    container_name: lamp-blog-apache
+    restart: always
+    ports:
+      - "8083:80"
+    volumes:
+      - ./www:/var/www/html
+      - ./apache-config:/etc/apache2/sites-enabled
+    depends_on:
+      - mysql
+    networks:
+      - lamp-blog-net
+
+  mysql:
+    image: mysql:8.0
+    container_name: lamp-blog-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: laravel
+      MYSQL_USER: user
+      MYSQL_PASSWORD: pass
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - lamp-blog-net
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: lamp-blog-phpmyadmin
+    restart: always
+    ports:
+      - "8084:80"
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      - mysql
+    networks:
+      - lamp-blog-net
+
+volumes:
+  mysql_data:

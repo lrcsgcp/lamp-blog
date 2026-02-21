@@ -1,0 +1,23 @@
+# ======================
+# Docker
+# ======================
+mysql_data/
+
+# ======================
+# Laravel
+# ======================
+www/blog/vendor/
+www/blog/node_modules/
+www/blog/.env
+www/blog/storage/logs/*
+www/blog/storage/framework/cache/*
+www/blog/storage/framework/sessions/*
+www/blog/storage/framework/views/*
+www/blog/bootstrap/cache/*.php
+
+# ======================
+# Sistema
+# ======================
+.DS_Store
+Thumbs.db
+.vscode/
